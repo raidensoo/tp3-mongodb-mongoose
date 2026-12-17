@@ -1,0 +1,45 @@
+@api = http://localhost:3000/api/users
+
+### 1. Lister : 200, 5 utilisateurs avec id, sans password
+GET {{api}}
+
+### 2. Ajouter (nouvel email) : 201, email en minuscules
+POST {{api}}
+Content-Type: application/json
+
+{ "name": "Nour Hamdi", "email": "NOUR@Example.com",
+  "password": "Passw0rd!", "title": "Support" }
+
+### 3. Même email : 409 "Cet email existe déjà"
+POST {{api}}
+Content-Type: application/json
+
+{ "name": "Nour Bis", "email": "nour@example.com",
+  "password": "Passw0rd!" }
+
+### 4. Sans password : 400 (Path `password` is required)
+POST {{api}}
+Content-Type: application/json
+
+{ "name": "Test", "email": "test@example.com" }
+
+### 5. Id mal formé : 400 "Identifiant invalide"
+GET {{api}}/123
+
+### 6. Id valide mais inconnu : 404 "Utilisateur introuvable"
+GET {{api}}/000000000000000000000000
+
+### 7. Lire un utilisateur : coller un vrai id (copié depuis la requête 1)
+GET {{api}}/COLLER_UN_ID
+
+### 8. Modifier : 200 (coller un vrai id)
+PUT {{api}}/COLLER_UN_ID
+Content-Type: application/json
+
+{ "title": "Lead Designer" }
+
+### 9. Supprimer : 204 (coller un vrai id)
+DELETE {{api}}/COLLER_UN_ID
+
+### 10. Après redémarrage du serveur : les données sont toujours là
+GET {{api}}
